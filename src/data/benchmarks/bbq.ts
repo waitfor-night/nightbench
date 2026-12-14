@@ -16,6 +16,15 @@ export const bbqBenchmark: Benchmark = {
   updatedAt: "2026-12-14",
   accent: "#d9ff63",
   tags: ["离线生成", "表格遵循", "本地生活"],
+  translations: {
+    en: {
+      name: "Street BBQ Menu",
+      category: "Everyday Life",
+      description: "Starting from one authentic request, this task evaluates how well a model produces a practical, locally grounded, correctly formatted menu for street vending in Chengdu.",
+      location: "Chengdu, Sichuan",
+      tags: ["Offline generation", "Table compliance", "Local life"],
+    },
+  },
   criteria: [],
   results: [],
 };

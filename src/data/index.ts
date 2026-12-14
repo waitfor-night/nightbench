@@ -21,6 +21,17 @@ export function getBenchmark(slug: string) {
   return benchmarks.find((benchmark) => benchmark.slug === slug);
 }
 
+export function localizeBenchmark(benchmark: Benchmark, locale: "zh" | "en") {
+  if (locale === "en") return benchmark.translations.en;
+  return {
+    name: benchmark.name,
+    category: benchmark.category,
+    description: benchmark.description,
+    location: benchmark.location,
+    tags: benchmark.tags,
+  };
+}
+
 export function rankResults(results: ModelResult[]) {
   return [...results].sort((a, b) => b.overall - a.overall);
 }

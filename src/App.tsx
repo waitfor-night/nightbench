@@ -3,6 +3,7 @@ import { Footer, Header, MethodologyModal } from "./components/Common";
 import { getBenchmark } from "./data";
 import Overview from "./pages/Overview";
 import BenchmarkPage from "./pages/BenchmarkPage";
+import { useSettings } from "./context/SettingsContext";
 
 type Route = { page: "overview" } | { page: "benchmark"; slug: string };
 
@@ -12,6 +13,7 @@ function readRoute(): Route {
 }
 
 export default function App() {
+  const { t } = useSettings();
   const [route, setRoute] = useState<Route>(readRoute);
   const [showMethodology, setShowMethodology] = useState(false);
 
@@ -47,7 +49,7 @@ export default function App() {
       <Header onHome={goHome} onBenchmarks={goToBenchmarks} onMethodology={openMethodology} current={route.page} />
       {route.page === "overview" && <Overview onOpenBenchmark={(slug) => { window.location.hash = `/benchmarks/${slug}`; }} onMethodology={openMethodology} />}
       {route.page === "benchmark" && benchmark && <BenchmarkPage benchmark={benchmark} onBack={goToBenchmarks} />}
-      {route.page === "benchmark" && !benchmark && <main className="not-found page-shell"><span className="eyebrow">404 / SIGNAL LOST</span><h1>找不到这个 Bench。</h1><button className="primary-button" onClick={goHome}>返回总览</button></main>}
+      {route.page === "benchmark" && !benchmark && <main className="not-found page-shell"><span className="eyebrow">{t("notFound.eyebrow")}</span><h1>{t("notFound.title")}</h1><button className="primary-button" onClick={goHome}>{t("notFound.action")}</button></main>}
       <Footer onHome={goHome} />
       {showMethodology && <MethodologyModal onClose={closeMethodology} />}
     </div>

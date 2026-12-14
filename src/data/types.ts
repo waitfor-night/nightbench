@@ -18,6 +18,14 @@ export interface ModelResult {
   output?: string;
 }
 
+export interface LocalizedBenchmark {
+  name: string;
+  category: string;
+  description: string;
+  location?: string;
+  tags: string[];
+}
+
 export interface Benchmark {
   id: string;
   slug: string;
@@ -34,6 +42,9 @@ export interface Benchmark {
   updatedAt: string;
   accent: string;
   tags: string[];
+  translations: {
+    en: LocalizedBenchmark;
+  };
   criteria: ScoreCriterion[];
   results: ModelResult[];
 }
