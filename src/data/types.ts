@@ -1,21 +1,16 @@
 export type BenchmarkStatus = "active" | "calibrating" | "draft";
 
-export interface ScoreCriterion {
-  id: string;
-  name: string;
-  description: string;
-  weight: number;
-}
-
 export interface ModelResult {
   id: string;
   model: string;
   provider: string;
   overall: number;
-  scores: Record<string, number>;
   runs: number;
   evaluatedAt: string;
-  output?: string;
+  summary?: {
+    zh: string;
+    en: string;
+  };
 }
 
 export interface LocalizedBenchmark {
@@ -45,6 +40,5 @@ export interface Benchmark {
   translations: {
     en: LocalizedBenchmark;
   };
-  criteria: ScoreCriterion[];
   results: ModelResult[];
 }
