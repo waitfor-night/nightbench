@@ -1,4 +1,5 @@
 import type { Benchmark } from "../types";
+import { bbqResults } from "./bbq-results";
 
 export const bbqBenchmark: Benchmark = {
   id: "NB-001",
@@ -25,5 +26,5 @@ export const bbqBenchmark: Benchmark = {
       tags: ["Offline generation", "Street vending", "Local life"],
     },
   },
-  results: [],
+  results: bbqResults,
 };
