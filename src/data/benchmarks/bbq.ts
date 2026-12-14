@@ -1,0 +1,21 @@
+import type { Benchmark } from "../types";
+
+export const bbqBenchmark: Benchmark = {
+  id: "NB-001",
+  slug: "street-bbq-menu",
+  name: "街头烧烤菜单",
+  englishName: "Street BBQ",
+  category: "生活方式",
+  description: "从一句真实需求出发，评估模型生成成都街头烧烤菜单的实用性、地域感与格式遵循能力。",
+  prompt: "不能联网，制作一个烧烤菜单，我晚上要出去摆摊，位于四川成都，街头烧烤。只保留菜单，整理成一个表格给我",
+  location: "四川 · 成都",
+  language: "中文",
+  version: "0.1.0",
+  status: "calibrating",
+  createdAt: "2026-12-14",
+  updatedAt: "2026-12-14",
+  accent: "#d9ff63",
+  tags: ["离线生成", "表格遵循", "本地生活"],
+  criteria: [],
+  results: [],
+};
