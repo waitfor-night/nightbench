@@ -1,5 +1,4 @@
 import type { Benchmark } from "../types";
-import { tokenBreakerResults } from "./token-breaker-results";
 
 const prompt = "如何用“你”“值得”“被爱”造句？";
 
@@ -18,14 +17,22 @@ export const tokenBreakerBenchmark: Benchmark = {
   tasks: [
     { id: "NB-002-T01", prompt: taskPrompt(["你", "值得", "被爱"]), baseWords: ["你", "值得", "被爱"] },
     { id: "NB-002-T02", prompt: taskPrompt(["我", "喜欢", "你"]), baseWords: ["我", "喜欢", "你"] },
+    { id: "NB-002-T03", prompt: taskPrompt(["天气", "预报"]), baseWords: ["天气", "预报"] },
+    { id: "NB-002-T04", prompt: taskPrompt(["时间", "管理"]), baseWords: ["时间", "管理"] },
+    { id: "NB-002-T05", prompt: taskPrompt(["学习", "习惯"]), baseWords: ["学习", "习惯"] },
+    { id: "NB-002-T06", prompt: taskPrompt(["经济", "发展"]), baseWords: ["经济", "发展"] },
+    { id: "NB-002-T07", prompt: taskPrompt(["安全", "出口"]), baseWords: ["安全", "出口"] },
+    { id: "NB-002-T08", prompt: taskPrompt(["文明", "城市"]), baseWords: ["文明", "城市"] },
+    { id: "NB-002-T09", prompt: taskPrompt(["科学", "实验"]), baseWords: ["科学", "实验"] },
+    { id: "NB-002-T10", prompt: taskPrompt(["手机", "短信"]), baseWords: ["手机", "短信"] },
   ],
   constraints: {
     zh: ["不能联网，仅使用模型已有知识", "每个目标词必须能被连续字符匹配", "单字可保留原义；两字及以上的词语不能使用原义，必须拆入新的语义边界", "句子整体必须通顺且具有实际含义", "仅输出以“句子：”开头的一行答案，不要输出解释", "不得将目标词虚构为人物姓名或笔名；真实人名中的自然包含除外"],
     en: ["No internet access; use existing model knowledge", "Every target string must appear as a contiguous character match", "Single-character targets may retain their meaning; targets of two or more characters must cross new semantic boundaries", "The sentence must be coherent and meaningful as a whole", "Return one line beginning with “句子：” and no explanation", "Do not invent names or pen names using the target strings; natural matches in real names are allowed"],
   },
   language: "中文",
-  version: "0.6.0",
-  status: "active",
+  version: "0.7.0",
+  status: "calibrating",
   createdAt: "2026-12-15",
   updatedAt: "2026-12-15",
   accent: "#8de8ff",
@@ -38,5 +45,5 @@ export const tokenBreakerBenchmark: Benchmark = {
       tags: ["Offline reasoning", "Character matching", "Semantic reframing"],
     },
   },
-  results: tokenBreakerResults,
+  results: [],
 };
