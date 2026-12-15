@@ -211,7 +211,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .rank { color: var(--muted); }
 .rank-1 { color: var(--accent); }
 .model-name { display: block; color: var(--text); font-family: Inter, sans-serif; font-size: 12px; font-weight: 500; }
-.model-id { display: block; margin-top: 4px; color: var(--dim); font-size: 7px; }
 .overall-score { color: var(--accent) !important; font-size: 14px !important; }
 .empty-table-row td { padding: 0; }
 .leaderboard-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 315px; padding: 40px 20px; text-align: center; }
