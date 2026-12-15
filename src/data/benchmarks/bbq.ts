@@ -14,7 +14,7 @@ export const bbqBenchmark: Benchmark = {
   version: "0.1.0",
   status: "active",
   createdAt: "2026-12-14",
-  updatedAt: "2026-12-14",
+  updatedAt: "2026-12-15",
   accent: "#d9ff63",
   tags: ["离线生成", "摆摊可用性", "本地生活"],
   translations: {

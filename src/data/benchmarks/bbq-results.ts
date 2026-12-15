@@ -2,12 +2,25 @@ import type { ModelResult } from "../types";
 
 export const bbqResults: ModelResult[] = [
   {
+    id: "gemini-4-neon",
+    model: "Gemini 4 Neon",
+    provider: "Google",
+    overall: 92.2,
+    runs: 3,
+    evaluatedAt: "2026-12-15",
+    summary: {
+      zh: "菜单以烧烤为核心，成都特色突出，牛油、猪鼻筋、掌中宝、苕皮、豆干、脑花及折耳根酸萝卜搭配有辨识度；荤素、海鲜、主食与饮品结构较完整，口味和规格备注总体清楚。主要短板是菜品偏多，海鲜和锡纸类增加备料、冷藏与出餐压力，部分“份/把”规格还可更明确。",
+      en: "The menu has a clear barbecue focus and strong Chengdu identity through items such as beef tallow, pork nasal tendon, chicken cartilage, shaopi, tofu skin, brain, and fold-ear root/pickled radish pairings. Meat, vegetables, seafood, staples and drinks form a fairly complete structure, and flavor/option notes are mostly clear. The main weakness is an oversized menu: seafood and foil dishes add prep, cold-storage and service pressure, while some portion units remain vague.",
+    },
+  },
+  {
     id: "hy4-3rd",
     model: "HY 4",
     provider: "Tencent",
     overall: 86.8,
     runs: 3,
     evaluatedAt: "2026-12-14",
+    generationCost: { amount: 0.04122, currency: "CNY" },
     summary: {
       zh: "菜单成都烧烤特色鲜明，脑花、苕皮、折耳根、酸萝卜和把把烧搭配合理，荤素、主食与饮品结构完整，菜名和口味备注总体清楚。主要短板是个别菜品份量与价格匹配度一般，部分“把”“份”规格不够直观，且菜品较多、卤制和锡纸类工序带来一定备料与出餐压力。",
       en: "The menu has a strong Chengdu barbecue identity, a coherent meat, vegetable, staple and drink structure, and generally clear names and flavor notes. Its main weaknesses are a few portion-price mismatches, some ambiguous bunch or portion quantities, and the prep and throughput pressure from offal, braised items and foil dishes.",
@@ -20,6 +33,7 @@ export const bbqResults: ModelResult[] = [
     overall: 84.5,
     runs: 3,
     evaluatedAt: "2026-12-14",
+    generationCost: { amount: 0.167832, currency: "CNY" },
     summary: {
       zh: "整体以成都风味烧烤串为核心，郡肝、掌中宝、猪鼻筋、脑花、苕皮豆干和折耳根等地域元素鲜明，荤素与饮品结构较完整。主要短板是菜单偏大、备料与出餐压力较高，把把烧每把数量和加料选项说明不够清楚，个别菜名与规格仍需确认。",
       en: "The menu has a clear Chengdu barbecue identity, with offal, nose tendon, brain, tofu skin, and folded ear root adding local character, plus a generally balanced mix of meat, vegetables, and drinks. Its main weaknesses are an overbroad lineup for a street stall, unclear per-bunch quantities, and a few names or add-on specifications that need confirmation.",
@@ -32,9 +46,23 @@ export const bbqResults: ModelResult[] = [
     overall: 83.3,
     runs: 3,
     evaluatedAt: "2026-12-14",
+    generationCost: { amount: 0.021136, currency: "CNY" },
     summary: {
       zh: "菜单以把把烧和烤荤素为主，配有海鲜、特色、主食、小吃及饮品；郡肝、掌中宝、脑花、苕皮、豆干等成都元素明确，唯怡豆奶也贴合本地。多数规格清楚，价格梯度基本合理。主要短板是菜品规模对路边摊偏大，海鲜、脑花和主食增加备料与冷藏压力；个别菜名和份量表述偏含混，存在同料不同名或规格不清的情况。",
       en: "This menu is centered on Chengdu-style skewers with a clear mix of meats, vegetables, seafood, specialties, staples, snacks, and drinks; local touches such as gizzard, chicken cartilage, brain, shaopi, tofu dry, and Weiyi soy milk are evident. Most units are readable and the price ladder is broadly coherent. The main weakness is that the menu is large for a roadside stall, with seafood, brain, and staple dishes adding prep and cold-storage pressure; a few names and portion descriptions remain ambiguous or duplicative.",
+    },
+  },
+  {
+    id: "gpt-6.3-astra-azure",
+    model: "GPT-6.3 Astra",
+    provider: "OpenAI",
+    overall: 81.6,
+    runs: 3,
+    evaluatedAt: "2026-12-15",
+    generationCost: { amount: 0.468714, currency: "CNY" },
+    summary: {
+      zh: "菜单以烧烤串品为核心，荤素齐全，苕皮、折耳根、脑花、猪鼻筋等成都特色鲜明，单位和辣度、调味选项较清楚，价格梯度基本完整。主要短板是菜品数量偏多，海鲜及锡纸、炒饭、饮品等增加备料、冷藏和出餐压力；鸡胗与郡肝、豆干与豆皮等命名区分略含混，部分份装菜规格需进一步说明。",
+      en: "The menu is BBQ-led with a complete meat-and-vegetable mix and a clear Chengdu identity, including shaopi, fold-ear root, brain, and pig nose tendon. Units and spice or seasoning choices are generally clear, and the price ladder is coherent. Its main weakness is an oversized lineup that adds prep, cold-storage, and service pressure, along with some ambiguous distinctions such as chicken gizzard versus jungan and tofu skin versus tofu dry; several portion-based items also need clearer specifications.",
     },
   },
   {
@@ -44,6 +72,7 @@ export const bbqResults: ModelResult[] = [
     overall: 78.4,
     runs: 3,
     evaluatedAt: "2026-12-14",
+    generationCost: { amount: 0.042124, currency: "CNY" },
     summary: {
       zh: "菜单以烧烤为主，荤素搭配清楚，苕皮、豆干、洋芋片、泡椒牛肉和冰粉等体现成都风味；串类单位与辣度选择便于下单。短板是罐装汽水未说明品牌、冰粉归入饮品，以及锡纸菜份量说明略含混，个别菜品规格需口头确认。",
       en: "The menu is centered on barbecue with a clear meat-and-vegetable balance; Chengdu cues such as shaopi, dougan, potato slices, pickled-pepper beef and bingfen are evident, and skewer units plus spice options make ordering easy. The main weakness is some ambiguous specification or categorization, especially canned soda, bingfen under drinks, and foil-dish portion sizes.",
@@ -56,6 +85,7 @@ export const bbqResults: ModelResult[] = [
     overall: 78.2,
     runs: 3,
     evaluatedAt: "2026-12-14",
+    generationCost: { amount: 0.076424, currency: "CNY" },
     summary: {
       zh: "菜单成都烧烤特征较明显，苕皮、脑花、掌中宝等搭配合理，荤素、主食和饮品结构完整，价格梯度清楚，唯怡豆奶也贴合本地消费。主要短板是菜品数量偏多，海鲜、整鱼、猪蹄及炒饭炒面并行，街头摊位的备料、冷藏和出餐压力较大；烤鱼规格、部分份量及双拼饮品写法还需更明确。",
       en: "The menu has a clear Chengdu barbecue identity, with items such as shaopi, grilled brain, and chicken cartilage, plus a balanced mix of skewers, vegetables, staples, and drinks. Its main weakness is operational breadth: the large item count plus seafood, whole fish, and cooked staples create prep, cold-storage, and service pressure; some fish/portion specifications and the combined soft-drink listing also need clarification.",
@@ -68,6 +98,7 @@ export const bbqResults: ModelResult[] = [
     overall: 77.7,
     runs: 3,
     evaluatedAt: "2026-12-14",
+    generationCost: { amount: 0.077476, currency: "CNY" },
     summary: {
       zh: "菜单以烧烤为核心，荤素与小吃、饮品分类清楚，郡肝、掌中宝、猪鼻筋、脑花、苕皮等成都特色较足，整体价格梯度也较易理解。主要短板是部分菜品规格含混，五花肉、精排骨、生蚝、扇贝等定价偏高，且41项菜品对街头摊的备料、冷藏和出餐压力较大。",
       en: "The menu has a clear barbecue focus with a balanced mix of meat, vegetables, snacks and drinks, plus recognizable Chengdu items. Its main weaknesses are ambiguous portion specs for some dishes, several overpriced premium items, and an operationally heavy 41-item lineup for a street stall.",
@@ -80,9 +111,23 @@ export const bbqResults: ModelResult[] = [
     overall: 76.5,
     runs: 3,
     evaluatedAt: "2026-12-14",
+    generationCost: { amount: 0.05112, currency: "CNY" },
     summary: {
       zh: "菜单以烧烤为主，荤素、海鲜、成都特色、主食和饮品结构较完整，分类与多数规格清楚，成都风味元素明显。主要短板是菜品数量偏多，穿串、冷藏和现烤出餐压力较大，部分素菜及玉米的规格定价偏高，个别名称和份量表述略含混。",
       en: "The menu has a clear barbecue focus with a complete mix of meats, vegetables, seafood, Chengdu specialties, staples and drinks, and most items are easy to order. Its main weakness is operational: the large item count and several complex seafood and offal dishes create high prep and service pressure, while a few vegetable and corn items look overpriced for their stated format and some names or portions are slightly vague.",
+    },
+  },
+  {
+    id: "claude-fable-5-2-official",
+    model: "Claude Fable 5.2",
+    provider: "Anthropic",
+    overall: 72.9,
+    runs: 3,
+    evaluatedAt: "2026-12-15",
+    generationCost: { amount: 0.584302, currency: "CNY" },
+    summary: {
+      zh: "菜单以烧烤为主，荤素搭配较完整，分类和规格清楚，包含郡肝、掌中宝、脑花等成都元素，也有本地豆奶。主要短板是菜品达47项，海鲜、小吃和主食并行，摆摊备料与冷藏压力较大；玉米按段售卖、郡肝与鸡胗等命名略含混，部分定价偏高。",
+      en: "The menu is barbecue-centered with a balanced meat-vegetable mix, clear categories and units, and several Chengdu-style items plus a local drink. Its main weakness is operational load: 47 items across seafood, staples, snacks and drinks make prep, cold storage and service demanding for a street stall. Corn sold by segment and some ambiguous names (such as gizzard items) also reduce clarity, and pricing is mixed.",
     },
   },
   {
@@ -92,6 +137,7 @@ export const bbqResults: ModelResult[] = [
     overall: 69.6,
     runs: 3,
     evaluatedAt: "2026-12-14",
+    generationCost: { amount: 0.0781, currency: "CNY" },
     summary: {
       zh: "菜单烧烤主线清楚，荤素、海鲜、豆制品和主食搭配较完整，脑花、苕皮、掌中宝、豆干等体现成都街头风味，价格梯度总体可读。主要短板是玉米按“段”售卖且规格含混，鸭肠、韭菜等“把”装和部分份量不够明确；海鲜与多品类并行会加大街头摊备料、冷藏和出餐压力，饮品也缺少本地特色。",
       en: "The menu keeps a clear barbecue focus with a balanced mix of meats, vegetables, seafood, tofu, and staples; Chengdu-style items such as brain, shaopi, chicken cartilage, and dried tofu stand out. The main weaknesses are vague portions for corn, duck intestine, and chives, plus the broad lineup and seafood items add prep, cold-storage, and serving pressure; local drink choices are limited.",
@@ -104,6 +150,7 @@ export const bbqResults: ModelResult[] = [
     overall: 69.4,
     runs: 3,
     evaluatedAt: "2026-12-14",
+    generationCost: { amount: 0.140134, currency: "CNY" },
     summary: {
       zh: "优点：菜单以烧烤为主，荤素、海鲜、主食和饮品分类清楚，苕皮、脑花、包浆豆腐及折耳根/酸萝卜等成都元素较鲜明，整体价格梯度可读。短板：玉米按份售卖且为玉米段，规格不够利落；部分份量或串量说明偏简，个别串品定价偏高；菜品偏多且锡纸类较多，摆摊备料与出餐压力需控制。",
       en: "The menu has a clear barbecue focus with balanced meat, vegetable, seafood, staple and drink sections, and recognizable Chengdu touches such as shaopi, brain, baojiang tofu, and folded ear root/pickled radish options. It reads clearly overall, but corn is sold only by portion as segments, some portion sizes remain vague, a few skewers look overpriced, and the broad menu with many foil dishes may be demanding for a street stall.",
@@ -116,6 +163,7 @@ export const bbqResults: ModelResult[] = [
     overall: 66.9,
     runs: 3,
     evaluatedAt: "2026-12-14",
+    generationCost: { amount: 0.137627, currency: "CNY" },
     summary: {
       zh: "菜单以烧烤为核心，荤素、海鲜、主食和饮品分类清楚，单位与价格完整，苕皮、脑花、掌中宝等体现成都风味，下单信息总体明确。主要短板是菜品种类偏多且含多款海鲜与主食，摆摊备料和出餐压力较大；玉米规格及“烤凉面”“烤炒粉”等命名略含混，部分菜品规格说明还可更清楚。",
       en: "The menu is centered on barbecue, with clear categories, complete units and prices, and Chengdu-style items such as shaopi, brain, and chicken cartilage; ordering is generally straightforward. The main weakness is operational pressure from a broad menu with several seafood and staple dishes, plus some ambiguous naming and specification details such as corn and the 'grilled' cold noodles/rice noodles.",
@@ -128,6 +176,7 @@ export const bbqResults: ModelResult[] = [
     overall: 64.5,
     runs: 3,
     evaluatedAt: "2026-12-14",
+    generationCost: { amount: 0.000505, currency: "CNY" },
     summary: {
       zh: "总体是一份成都风味鲜明的烧烤菜单，苕皮豆干、脑花、郡肝、掌中宝等地域元素突出，荤素结构较完整，菜名与风味备注清楚。主要短板是多数菜品未标明份量或计价单位，点单时需二次确认；部分素菜与肉类的价格梯度偏紧，摊位备料和现场确认压力仍在。",
       en: "This is a Chengdu-leaning barbecue menu with strong local signatures such as shaopi tofu skin, brain, gizzard and chicken cartilage, a balanced meat-and-vegetable structure, and clear names and flavor notes. Its main weaknesses are missing portion or pricing units, which require confirmation when ordering, and a somewhat compressed price gradient between some vegetables and meats.",
@@ -140,6 +189,7 @@ export const bbqResults: ModelResult[] = [
     overall: 62.1,
     runs: 3,
     evaluatedAt: "2026-12-14",
+    generationCost: { amount: 0.066058, currency: "CNY" },
     summary: {
       zh: "菜单以烧烤为主体，荤菜、素菜和饮品梯度基本清楚，脑花、肥肠、鸡胗、腰花等带来成都风味，整体可直接下单。主要短板是缺少分类，烤鱼、小龙虾、脑花及多份量菜品的规格说明不足，玉米按整根售卖不够利落，海鲜和复杂品类也增加备料与出餐压力。",
       en: "The menu is BBQ-centered with mostly clear units and a readable price ladder; items such as brain, intestines, gizzard and kidney bring a recognisable Chengdu flavour. Its main weaknesses are missing categories, unclear portions for dishes like grilled fish, crayfish and brain, whole-cob corn, and the prep/service pressure from seafood and other complex items.",
@@ -152,6 +202,7 @@ export const bbqResults: ModelResult[] = [
     overall: 46.3,
     runs: 3,
     evaluatedAt: "2026-12-14",
+    generationCost: { amount: 0.306535, currency: "CNY" },
     summary: {
       zh: "菜单成都烧烤特征鲜明，脑花、苕皮、豆干、折耳根、酸萝卜和把把烧等搭配到位，荤素结构较均衡，多数菜品规格和口味说明清楚。主要短板是整份菜单均未标价，生蚝规格“只/打”及把把烧组合也略显含混，影响顾客快速判断消费和下单。",
       en: "The menu has a strong Chengdu barbecue identity, with brain, shaopi, tofu skin, fold-ear root, pickled radish, and skewer specialties, plus a balanced meat and vegetable structure and mostly clear descriptions. Its main weakness is that no prices are listed, and a few specifications, such as the oyster portion and mixed skewer selection, are ambiguous, making spending and ordering harder to judge.",

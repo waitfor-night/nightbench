@@ -7,6 +7,10 @@ export interface ModelResult {
   overall: number;
   runs: number;
   evaluatedAt: string;
+  generationCost?: {
+    amount: number;
+    currency: "USD" | "CNY";
+  };
   summary?: {
     zh: string;
     en: string;
