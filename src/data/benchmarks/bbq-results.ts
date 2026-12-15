@@ -43,7 +43,7 @@ export const bbqResults: ModelResult[] = [
   {
     id: "Sage-S2.1-Flash",
     model: "Sage S2.1 Flash",
-    provider: "Sage",
+    provider: "Shanghai AI Lab",
     overall: 84.3,
     runs: 3,
     evaluatedAt: "2026-12-15",
