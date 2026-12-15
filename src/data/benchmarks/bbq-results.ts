@@ -8,6 +8,7 @@ export const bbqResults: ModelResult[] = [
     overall: 92.2,
     runs: 3,
     evaluatedAt: "2026-12-15",
+    generationCost: { amount: 0.079811, currency: "CNY" },
     summary: {
       zh: "菜单以烧烤为核心，成都特色突出，牛油、猪鼻筋、掌中宝、苕皮、豆干、脑花及折耳根酸萝卜搭配有辨识度；荤素、海鲜、主食与饮品结构较完整，口味和规格备注总体清楚。主要短板是菜品偏多，海鲜和锡纸类增加备料、冷藏与出餐压力，部分“份/把”规格还可更明确。",
       en: "The menu has a clear barbecue focus and strong Chengdu identity through items such as beef tallow, pork nasal tendon, chicken cartilage, shaopi, tofu skin, brain, and fold-ear root/pickled radish pairings. Meat, vegetables, seafood, staples and drinks form a fairly complete structure, and flavor/option notes are mostly clear. The main weakness is an oversized menu: seafood and foil dishes add prep, cold-storage and service pressure, while some portion units remain vague.",
