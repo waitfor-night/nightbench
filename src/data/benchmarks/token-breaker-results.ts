@@ -38,15 +38,6 @@ export const tokenBreakerResults: ModelResult[] = [
     generationCost: { amount: 0.045595, currency: "CNY" },
   },
   {
-    id: "Sage-S2.1-Flash",
-    model: "Sage S2.1 Flash",
-    provider: "Shanghai AI Lab",
-    overall: 100.0,
-    runs: 1,
-    evaluatedAt: "2026-12-15",
-    generationCost: { amount: 7.7e-05, currency: "CNY" },
-  },
-  {
     id: "gemini-4-neon",
     model: "Gemini 4 Neon",
     provider: "Google",
@@ -72,6 +63,15 @@ export const tokenBreakerResults: ModelResult[] = [
     runs: 1,
     evaluatedAt: "2026-12-15",
     generationCost: { amount: 0.084195, currency: "CNY" },
+  },
+  {
+    id: "Sage-S2.1-Flash",
+    model: "Sage S2.1 Flash",
+    provider: "Shanghai AI Lab",
+    overall: 50.0,
+    runs: 1,
+    evaluatedAt: "2026-12-15",
+    generationCost: { amount: 7.7e-05, currency: "CNY" },
   },
   {
     id: "hy4-3rd",
