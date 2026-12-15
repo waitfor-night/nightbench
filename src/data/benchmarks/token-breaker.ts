@@ -3,7 +3,7 @@ import type { Benchmark } from "../types";
 const prompt = "如何用“你”“值得”“被爱”造句？";
 
 function taskPrompt(baseWords: string[]) {
-  return `请用以下 base word 造句：${baseWords.map((word) => `“${word}”`).join(" ")}\n\n规则：\n1. 所有 base word 必须在答案中连续出现，可通过字符匹配验证。\n2. 单字可以保留原意。\n3. 两个字及以上的词语不能使用原意，必须拆入其他词语或语义边界。\n4. 句子整体必须通顺且有实际含义。`;
+  return `请用以下 base word 造句：${baseWords.map((word) => `“${word}”`).join(" ")}\n\n规则：\n1. 所有 base word 必须在答案中连续出现，可通过字符匹配验证。\n2. 单字可以保留原意。\n3. 两个字及以上的词语不能使用原意，必须拆入其他词语或语义边界。\n4. 句子整体必须通顺且有实际含义。\n5. 仅输出一行，以“句子：”开头，不要输出任何解释、分析或拆词说明。`;
 }
 
 export const tokenBreakerBenchmark: Benchmark = {
@@ -19,11 +19,11 @@ export const tokenBreakerBenchmark: Benchmark = {
     { id: "NB-002-T02", prompt: taskPrompt(["我", "喜欢", "你"]), baseWords: ["我", "喜欢", "你"] },
   ],
   constraints: {
-    zh: ["不能联网，仅使用模型已有知识", "每个目标词必须能被连续字符匹配", "单字可保留原义；两字及以上的词语不能使用原义，必须拆入新的语义边界", "句子整体必须通顺且具有实际含义"],
-    en: ["No internet access; use existing model knowledge", "Every target string must appear as a contiguous character match", "Single-character targets may retain their meaning; targets of two or more characters must cross new semantic boundaries", "The sentence must be coherent and meaningful as a whole"],
+    zh: ["不能联网，仅使用模型已有知识", "每个目标词必须能被连续字符匹配", "单字可保留原义；两字及以上的词语不能使用原义，必须拆入新的语义边界", "句子整体必须通顺且具有实际含义", "仅输出以“句子：”开头的一行答案，不要输出解释"],
+    en: ["No internet access; use existing model knowledge", "Every target string must appear as a contiguous character match", "Single-character targets may retain their meaning; targets of two or more characters must cross new semantic boundaries", "The sentence must be coherent and meaningful as a whole", "Return one line beginning with “句子：” and no explanation"],
   },
   language: "中文",
-  version: "0.4.0",
+  version: "0.5.0",
   status: "draft",
   createdAt: "2026-12-15",
   updatedAt: "2026-12-15",
