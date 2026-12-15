@@ -20,6 +20,8 @@ export default function BenchmarkPage({ benchmark, onBack }: BenchmarkPageProps)
   const [sort, setSort] = useState("rank");
   const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
   const localized = localizeBenchmark(benchmark, locale);
+  const tasks = benchmark.tasks ?? [{ id: "TASK-01", prompt: benchmark.prompt }];
+  const rubricReady = benchmark.status === "active";
 
   const results = useMemo(() => {
     const filtered = benchmark.results.filter((result) => `${result.model} ${result.provider}`.toLowerCase().includes(query.trim().toLowerCase()));
@@ -30,7 +32,7 @@ export default function BenchmarkPage({ benchmark, onBack }: BenchmarkPageProps)
 
   const copyPrompt = async () => {
     try {
-      await navigator.clipboard.writeText(benchmark.prompt);
+      await navigator.clipboard.writeText(tasks.map((task) => task.prompt).join("\n\n"));
       setCopyState("copied");
     } catch {
       setCopyState("failed");
@@ -48,10 +50,10 @@ export default function BenchmarkPage({ benchmark, onBack }: BenchmarkPageProps)
           <div><div className="detail-kicker"><span>{benchmark.id}</span><i />{localized.category}<i />{locale === "zh" ? benchmark.language : "ZH-CN"}</div><h1>{benchmark.englishName}<span>{localized.name}</span></h1><p>{localized.description}</p></div>
           <div className="detail-status"><StatusBadge status={benchmark.status} /><span>VERSION {benchmark.version}</span></div>
         </div>
-        <div className="metadata-row">
+        <div className={localized.location ? "metadata-row" : "metadata-row metadata-three"}>
           {localized.location && <div><MapPin size={16} /><span>{t("detail.location")}</span><strong>{localized.location}</strong></div>}
           <div><FileText size={16} /><span>{t("detail.type")}</span><strong>{t("detail.typeValue")}</strong></div>
-          <div><Database size={16} /><span>{t("detail.scale")}</span><strong>{t("detail.scaleValue")}</strong></div>
+          <div><Database size={16} /><span>{t("detail.scale")}</span><strong>{tasks.length} {locale === "zh" ? "个真实任务" : tasks.length === 1 ? "authentic task" : "authentic tasks"}</strong></div>
           <div><CalendarDays size={16} /><span>{t("detail.updated")}</span><strong>{benchmark.updatedAt}</strong></div>
         </div>
       </section>
@@ -72,7 +74,7 @@ export default function BenchmarkPage({ benchmark, onBack }: BenchmarkPageProps)
             <thead><tr><th>{t("table.rank")}</th><th>{t("table.model")}</th><th>{t("table.provider")}</th><th className="score-column">{t("table.score")}<ArrowRight size={12} /></th><th>{t("table.date")}</th></tr></thead>
             <tbody>
               {results.map((result, index) => <tr key={result.id}><td><span className={`rank rank-${index + 1}`}>{String(index + 1).padStart(2, "0")}</span></td><td><strong className="model-name">{result.model}</strong></td><td>{result.provider}</td><td className="overall-score">{result.overall.toFixed(1)}</td><td>{result.evaluatedAt}</td></tr>)}
-              {results.length === 0 && <tr className="empty-table-row"><td colSpan={5}><div className="leaderboard-empty"><div className="empty-radar" aria-hidden="true"><i /><i /><span>{query ? <Search size={25} /> : <BarChart3 size={26} />}</span></div><h3>{t(query ? "empty.noModel" : "empty.waiting")}</h3><p>{t(query ? "empty.noModelDescription" : "empty.description")}</p>{!query && <div className="pending-steps"><span className="done"><Check size={12} />{t("empty.promptDone")}</span><i /><span className="done"><Check size={12} />{t("empty.calibrating")}</span><i /><span>{t("empty.evaluating")}</span></div>}</div></td></tr>}
+              {results.length === 0 && <tr className="empty-table-row"><td colSpan={5}><div className="leaderboard-empty"><div className="empty-radar" aria-hidden="true"><i /><i /><span>{query ? <Search size={25} /> : <BarChart3 size={26} />}</span></div><h3>{t(query ? "empty.noModel" : "empty.waiting")}</h3><p>{t(query ? "empty.noModelDescription" : "empty.description")}</p>{!query && <div className="pending-steps"><span className="done"><Check size={12} />{t("empty.promptDone")}</span><i /><span className={rubricReady ? "done" : ""}>{rubricReady && <Check size={12} />}{t(rubricReady ? "empty.calibrating" : "empty.calibratingPending")}</span><i /><span>{t("empty.evaluating")}</span></div>}</div></td></tr>}
             </tbody>
           </table></div>
           <div className="table-note"><span><i />{t("table.transparent")}</span><span>LAST UPDATED {benchmark.updatedAt.replaceAll("-", ".")}</span></div>
@@ -88,8 +90,8 @@ export default function BenchmarkPage({ benchmark, onBack }: BenchmarkPageProps)
         </div>}
 
         {tab === "brief" && <div className="tab-panel brief-panel" role="tabpanel">
-          <div className="brief-main"><span className="eyebrow">{t("brief.eyebrow")}</span><h2>{t("brief.title")}</h2><p className="section-description">{t("brief.description")}</p><div className="full-prompt"><span className="quote-mark">“</span><blockquote>{benchmark.prompt}</blockquote><button className="copy-prompt-button" onClick={copyPrompt}>{copyState === "copied" ? <Check size={16} /> : <Copy size={16} />}{t(copyState === "copied" ? "brief.copied" : copyState === "failed" ? "brief.failed" : "brief.copy")}</button></div></div>
-          <aside className="brief-aside"><span className="eyebrow">TASK CONSTRAINTS</span><h3>{t("brief.constraints")}</h3><ul>{([1, 2, 3, 4] as const).map((number) => <li key={number}><span>0{number}</span>{t(`brief.constraint${number}`)}</li>)}</ul><div className="language-note"><span>{t("brief.language")}</span><strong>{t("brief.languageValue")}</strong></div></aside>
+          <div className="brief-main"><span className="eyebrow">{t("brief.eyebrow")}</span><h2>{t("brief.title")}</h2><p className="section-description">{t("brief.description")}</p><div className="task-prompt-list">{tasks.map((task) => <div className="full-prompt" key={task.id}><span className="quote-mark">“</span><span className="task-prompt-id">{task.id}</span><blockquote>{task.prompt}</blockquote></div>)}</div><button className="copy-prompt-button" onClick={copyPrompt}>{copyState === "copied" ? <Check size={16} /> : <Copy size={16} />}{t(copyState === "copied" ? "brief.copied" : copyState === "failed" ? "brief.failed" : "brief.copy")}</button></div>
+          <aside className="brief-aside"><span className="eyebrow">TASK CONSTRAINTS</span><h3>{t("brief.constraints")}</h3><ul>{benchmark.constraints[locale].map((constraint, index) => <li key={constraint}><span>{String(index + 1).padStart(2, "0")}</span>{constraint}</li>)}</ul><div className="language-note"><span>{t("brief.language")}</span><strong>{t("brief.languageValue")}</strong></div></aside>
         </div>}
       </section>
     </main>

@@ -1,7 +1,8 @@
 import { bbqBenchmark } from "./benchmarks/bbq";
+import { tokenBreakerBenchmark } from "./benchmarks/token-breaker";
 import type { Benchmark, ModelResult } from "./types";
 
-export const benchmarks: Benchmark[] = [bbqBenchmark];
+export const benchmarks: Benchmark[] = [bbqBenchmark, tokenBreakerBenchmark];
 
 export const allResults = benchmarks.flatMap((benchmark) =>
   benchmark.results.map((result) => ({ ...result, benchmark })),

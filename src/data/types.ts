@@ -25,6 +25,11 @@ export interface LocalizedBenchmark {
   tags: string[];
 }
 
+export interface BenchmarkTask {
+  id: string;
+  prompt: string;
+}
+
 export interface Benchmark {
   id: string;
   slug: string;
@@ -33,6 +38,11 @@ export interface Benchmark {
   category: string;
   description: string;
   prompt: string;
+  tasks?: BenchmarkTask[];
+  constraints: {
+    zh: string[];
+    en: string[];
+  };
   location?: string;
   language: string;
   version: string;
