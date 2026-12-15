@@ -278,7 +278,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .section-description { margin: 0; color: var(--muted); font-size: 11px; }
 .full-prompt { position: relative; margin-top: 30px; padding: 37px 35px 25px; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 .quote-mark { position: absolute; top: 2px; left: 20px; color: rgba(217,255,99,.12); font-family: Georgia, serif; font-size: 85px; line-height: 1; }
-.full-prompt blockquote { position: relative; margin: 10px 0 35px; color: #d2d6cd; font-size: 17px; line-height: 2; }
+.full-prompt blockquote { position: relative; margin: 10px 0 35px; color: #d2d6cd; font-size: 17px; line-height: 2; white-space: pre-line; }
+.base-word-row { display: flex; align-items: center; gap: 14px; margin: 18px 0 22px; }
+.base-word-row > span { color: var(--dim); font-family: var(--mono); font-size: 8px; letter-spacing: .1em; }
+.base-word-row > strong { color: var(--accent); font-size: 13px; font-weight: 500; }
 .copy-prompt-button { display: inline-flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 5px; color: var(--muted); background: rgba(255,255,255,.02); font-size: 9px; }
 .copy-prompt-button:hover { color: var(--accent); border-color: rgba(217,255,99,.3); }
 .brief-aside { padding: 28px; border: 1px solid var(--line); border-radius: 8px; background: rgba(255,255,255,.012); }

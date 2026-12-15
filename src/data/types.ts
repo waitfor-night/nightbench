@@ -28,6 +28,7 @@ export interface LocalizedBenchmark {
 export interface BenchmarkTask {
   id: string;
   prompt: string;
+  baseWords?: string[];
 }
 
 export interface Benchmark {
