@@ -48,7 +48,7 @@ export const tokenBreakerBenchmark: Benchmark = {
   },
   example: {
     taskId: "NB-002-T01",
-    answer: "“你知道吗？因为数值得当，钨被爱迪生用作灯丝的材料。”",
+    answer: "“你知道吗？因为数值得当，‘钨被爱迪生用作灯丝’其实是误传。”",
     matches: [
       { target: "你", surface: "你知道" },
       { target: "值得", surface: "数值得当" },
