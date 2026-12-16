@@ -110,6 +110,15 @@ export const tokenBreakerResults: ModelResult[] = [
     generationCost: { amount: 0.159085, currency: "CNY" },
   },
   {
+    id: "claude-sonnet-5-5",
+    model: "Claude Sonnet 5.5",
+    provider: "Anthropic",
+    overall: 60.1,
+    runs: 1,
+    evaluatedAt: "2026-12-16",
+    generationCost: { amount: 0.184156, currency: "CNY" },
+  },
+  {
     id: "doubao-seed-2-1-pro-260915-3rd",
     model: "Doubao Seed 2.1 Pro",
     provider: "ByteDance",
@@ -126,15 +135,6 @@ export const tokenBreakerResults: ModelResult[] = [
     runs: 1,
     evaluatedAt: "2026-12-16",
     generationCost: { amount: 0.001108, currency: "CNY" },
-  },
-  {
-    id: "claude-sonnet-5-5",
-    model: "Claude Sonnet 5.5",
-    provider: "Anthropic",
-    overall: 57.2,
-    runs: 1,
-    evaluatedAt: "2026-12-16",
-    generationCost: { amount: 0.184156, currency: "CNY" },
   },
   {
     id: "claude-fable-5-2-official",
