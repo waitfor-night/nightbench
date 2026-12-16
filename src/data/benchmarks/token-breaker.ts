@@ -33,9 +33,9 @@ export const tokenBreakerBenchmark: Benchmark = {
   },
   language: "中文",
   version: "0.7.0",
-  status: "calibrating",
+  status: "active",
   createdAt: "2026-12-15",
-  updatedAt: "2026-12-15",
+  updatedAt: "2026-12-16",
   accent: "#8de8ff",
   tags: ["离线推理", "字符匹配", "语义重构"],
   translations: {
