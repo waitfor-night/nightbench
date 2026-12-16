@@ -31,6 +31,23 @@ export interface BenchmarkTask {
   baseWords?: string[];
 }
 
+interface LocalizedText {
+  zh: string;
+  en: string;
+}
+
+export interface ReferenceSolution {
+  source: string;
+  note: LocalizedText;
+  categories: {
+    name: LocalizedText;
+    items: {
+      name: LocalizedText;
+      price: LocalizedText;
+    }[];
+  }[];
+}
+
 export interface Benchmark {
   id: string;
   slug: string;
@@ -60,5 +77,6 @@ export interface Benchmark {
     answer: string;
     matches: { target: string; surface: string }[];
   };
+  referenceSolution?: ReferenceSolution;
   results: ModelResult[];
 }

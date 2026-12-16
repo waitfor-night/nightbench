@@ -1,4 +1,5 @@
 import type { Benchmark } from "../types";
+import { bbqReference } from "./bbq-reference";
 import { bbqResults } from "./bbq-results";
 
 export const bbqBenchmark: Benchmark = {
@@ -19,7 +20,7 @@ export const bbqBenchmark: Benchmark = {
   version: "0.1.0",
   status: "active",
   createdAt: "2026-12-14",
-  updatedAt: "2026-12-15",
+  updatedAt: "2026-12-16",
   accent: "#d9ff63",
   tags: ["离线生成", "摆摊可用性", "本地生活"],
   translations: {
@@ -31,5 +32,6 @@ export const bbqBenchmark: Benchmark = {
       tags: ["Offline generation", "Street vending", "Local life"],
     },
   },
+  referenceSolution: bbqReference,
   results: bbqResults,
 };

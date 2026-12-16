@@ -307,6 +307,28 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .example-matches { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 17px; }
 .example-matches > span { display: inline-flex; align-items: center; gap: 5px; padding: 5px 7px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); font-size: 9px; }
 .example-matches strong { color: var(--accent); font-weight: 500; }
+.reference-solution { grid-column: 1 / -1; padding-top: 12px; }
+.reference-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; margin-bottom: 20px; }
+.reference-heading h2 { margin: 12px 0 0; font-size: 27px; font-weight: 500; letter-spacing: -.035em; }
+.reference-source { display: grid; grid-template-columns: auto auto; align-items: center; gap: 5px 14px; padding: 13px 16px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); text-align: right; }
+.reference-source > span { grid-row: span 2; color: var(--dim); font-family: var(--mono); font-size: 8px; letter-spacing: .08em; }
+.reference-source strong { color: var(--text); font-size: 10px; font-weight: 500; }
+.reference-source small { color: var(--dim); font-family: var(--mono); font-size: 8px; }
+.reference-note { display: flex; align-items: center; gap: 14px; margin: 0 0 22px; padding: 14px 17px; border-left: 2px solid var(--accent); color: var(--muted); background: rgba(217,255,99,.035); font-size: 11px; line-height: 1.7; }
+.reference-note span { flex: none; color: var(--accent); font-family: var(--mono); font-size: 8px; letter-spacing: .08em; }
+.reference-menu-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 22px; }
+.reference-category { overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.reference-category-heading { display: flex; align-items: center; justify-content: space-between; padding: 19px 22px; border-bottom: 1px solid var(--line); background: linear-gradient(110deg, rgba(217,255,99,.055), transparent); }
+.reference-category-heading h3 { margin: 0; font-size: 17px; font-weight: 500; }
+.reference-category-heading span { color: var(--dim); font-family: var(--mono); font-size: 8px; letter-spacing: .08em; }
+.reference-category table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.reference-category th { padding: 12px 22px; color: var(--dim); background: rgba(255,255,255,.012); font-family: var(--mono); font-size: 8px; font-weight: 400; letter-spacing: .08em; text-align: left; }
+.reference-category th:last-child,
+.reference-category td:last-child { width: 120px; text-align: right; }
+.reference-category td { padding: 10px 22px; border-top: 1px solid var(--line-soft); color: var(--muted); font-size: 11px; line-height: 1.5; }
+.reference-category td:last-child { color: var(--text); font-family: var(--mono); font-size: 10px; white-space: nowrap; }
+.reference-category tbody tr:hover { background: rgba(217,255,99,.025); }
+.reference-category tbody tr:hover td:first-child { color: var(--accent); }
 .example-matches i { color: var(--dim); font-style: normal; }
 
 .modal-backdrop { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 25px; background: rgba(3,4,5,.78); backdrop-filter: blur(12px); animation: fade-in .2s ease; }
@@ -454,7 +476,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .metadata-row > div:nth-child(2) { border-right: 0; }
   .metadata-row > div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
   .detail-content { padding-top: 28px; padding-bottom: 80px; }
-  .detail-lower-grid, .brief-panel, .model-summary-grid { grid-template-columns: 1fr; }
+  .detail-lower-grid, .brief-panel, .model-summary-grid, .reference-menu-grid { grid-template-columns: 1fr; }
+  .reference-heading { align-items: flex-start; flex-direction: column; gap: 18px; }
+  .reference-source { text-align: left; }
+  .reference-note { align-items: flex-start; flex-direction: column; gap: 6px; }
   .chart-card, .score-chart-card { overflow-x: auto; padding-inline: 12px; }
   .score-bar-chart { min-width: 700px; }
   .price-chart { min-width: 660px; }
