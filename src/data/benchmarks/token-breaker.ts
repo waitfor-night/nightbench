@@ -46,5 +46,14 @@ export const tokenBreakerBenchmark: Benchmark = {
       tags: ["Offline reasoning", "Character matching", "Semantic reframing"],
     },
   },
+  example: {
+    taskId: "NB-002-T01",
+    answer: "玻尔：“你们应当认识到，不确定性原理中误差的数值得满足ΔE·Δt≥ħ/2，虽然这个结论曾经被爱因斯坦设计的光子逸出时钟挑战，但是他最终失败了。”",
+    matches: [
+      { target: "你", surface: "你们" },
+      { target: "值得", surface: "数值得满足" },
+      { target: "被爱", surface: "被爱因斯坦" },
+    ],
+  },
   results: tokenBreakerResults,
 };

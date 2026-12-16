@@ -55,5 +55,10 @@ export interface Benchmark {
   translations: {
     en: LocalizedBenchmark;
   };
+  example?: {
+    taskId: string;
+    answer: string;
+    matches: { target: string; surface: string }[];
+  };
   results: ModelResult[];
 }
