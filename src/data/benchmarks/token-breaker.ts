@@ -1,4 +1,5 @@
 import type { Benchmark } from "../types";
+import { tokenBreakerResults } from "./token-breaker-results";
 
 const prompt = "如何用“你”“值得”“被爱”造句？";
 
@@ -45,5 +46,5 @@ export const tokenBreakerBenchmark: Benchmark = {
       tags: ["Offline reasoning", "Character matching", "Semantic reframing"],
     },
   },
-  results: [],
+  results: tokenBreakerResults,
 };

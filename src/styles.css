@@ -229,6 +229,16 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .table-note { display: flex; justify-content: space-between; padding: 12px 2px 0; color: var(--dim); font-family: var(--mono); font-size: 7px; letter-spacing: .08em; }
 .table-note > span:first-child { display: flex; align-items: center; gap: 6px; font-family: Inter, "PingFang SC", sans-serif; letter-spacing: 0; }
 .table-note i { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+.score-chart-section { margin-top: 42px; }
+.score-chart-card { padding: 22px 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.score-bar-chart { display: block; width: 100%; height: auto; }
+.score-chart-axis { fill: var(--dim); font-family: var(--mono); font-size: 10px; }
+.score-bar-model { fill: var(--text); font-size: 12px; font-weight: 500; }
+.score-bar-provider { fill: var(--dim); font-family: var(--mono); font-size: 9px; }
+.score-bar-track { fill: rgba(255,255,255,.035); }
+.score-bar-value { fill: var(--accent); opacity: .68; }
+.score-bar-value.top { opacity: 1; }
+.score-bar-number { fill: var(--accent); font-family: var(--mono); font-size: 13px; }
 .price-chart-section { margin-top: 42px; }
 .chart-card { position: relative; padding: 18px 20px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 .chart-readout { position: absolute; z-index: 1; top: 17px; right: 23px; display: flex; align-items: center; gap: 13px; min-height: 24px; color: var(--dim); font-family: var(--mono); font-size: 9px; }
@@ -438,7 +448,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .metadata-row > div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
   .detail-content { padding-top: 28px; padding-bottom: 80px; }
   .detail-lower-grid, .brief-panel, .model-summary-grid { grid-template-columns: 1fr; }
-  .chart-card { overflow-x: auto; padding-inline: 12px; }
+  .chart-card, .score-chart-card { overflow-x: auto; padding-inline: 12px; }
+  .score-bar-chart { min-width: 700px; }
   .price-chart { min-width: 660px; }
   .chart-readout { position: relative; top: auto; right: auto; justify-content: flex-end; }
   .chart-legend { min-width: 620px; }

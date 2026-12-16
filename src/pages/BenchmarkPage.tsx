@@ -4,6 +4,7 @@ import { localizeBenchmark, rankResults } from "../data";
 import type { Benchmark } from "../data/types";
 import { StatusBadge } from "../components/Common";
 import PricePerformanceChart from "../components/PricePerformanceChart";
+import ScoreBarChart from "../components/ScoreBarChart";
 import { useSettings } from "../context/SettingsContext";
 
 interface BenchmarkPageProps {
@@ -79,6 +80,7 @@ export default function BenchmarkPage({ benchmark, onBack }: BenchmarkPageProps)
           </table></div>
           <div className="table-note"><span><i />{t("table.transparent")}</span><span>LAST UPDATED {benchmark.updatedAt.replaceAll("-", ".")}</span></div>
 
+          <ScoreBarChart results={benchmark.results} />
           <PricePerformanceChart results={benchmark.results} />
 
           {summarizedResults.length > 0 && <section className="model-summary-section"><div className="panel-heading"><div><span className="eyebrow">{t("summary.eyebrow")}</span><h2>{t("summary.title")}</h2></div></div><div className="model-summary-grid">{summarizedResults.map((result) => <article className="model-summary-card" key={result.id}><div><strong>{result.model}</strong><span>{result.overall.toFixed(1)}</span></div><span className="summary-label">{t("summary.label")}</span><p>{result.summary?.[locale]}</p></article>)}</div></section>}
